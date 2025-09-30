@@ -1,0 +1,188 @@
+#job-application-form {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+#job-application-form .form-group {
+  margin-bottom: 24px;
+}
+
+#job-application-form .form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+#job-application-form .form-group label .required {
+  color: #dc3545;
+  margin-left: 4px;
+}
+
+#job-application-form .form-group input[type="text"],
+#job-application-form .form-group input[type="email"],
+#job-application-form .form-group input[type="tel"],
+#job-application-form .form-group input[type="url"],
+#job-application-form .form-group select,
+#job-application-form .form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+#job-application-form .form-group input[type="text"]:focus,
+#job-application-form .form-group input[type="email"]:focus,
+#job-application-form .form-group input[type="tel"]:focus,
+#job-application-form .form-group input[type="url"]:focus,
+#job-application-form .form-group select:focus,
+#job-application-form .form-group textarea:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+#job-application-form .form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+#job-application-form .form-group input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 2px dashed #ced4da;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: border-color 0.15s ease-in-out;
+}
+
+#job-application-form .form-group input[type="file"]:hover {
+  border-color: #80bdff;
+  background-color: #e9ecef;
+}
+
+#job-application-form .form-group small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #6c757d;
+}
+
+#job-application-form .form-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+#job-application-form .form-group label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+#job-application-form .form-group button[type="submit"] {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, transform 0.1s ease-in-out;
+}
+
+#job-application-form .form-group button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+#job-application-form .form-group button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+#job-application-form .form-group button[type="submit"]:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Success/Error Messages */
+#job-application-form .form-message {
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+#job-application-form .form-message.success {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+#job-application-form .form-message.error {
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #job-application-form {
+    margin: 20px;
+    padding: 24px;
+  }
+
+  #job-application-form .form-group input[type="text"],
+  #job-application-form .form-group input[type="email"],
+  #job-application-form .form-group input[type="tel"],
+  #job-application-form .form-group input[type="url"],
+  #job-application-form .form-group select,
+  #job-application-form .form-group textarea {
+    font-size: 16px; 
+  }
+}
+
+/* Loading State */
+#job-application-form.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+#job-application-form.loading button[type="submit"]::after {
+  content: "...";
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: "";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%,
+  100% {
+    content: "...";
+  }
+}
