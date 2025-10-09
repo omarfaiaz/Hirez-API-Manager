@@ -18,7 +18,7 @@ class FormFields
      * @param array  $headers   Extra headers
      * @return array|WP_Error   Decoded JSON array on success, WP_Error on failure
      */
-    protected static function fetch_data($url, $username, $password = '', $headers = [])
+    public static function fetch_data($url, $username, $password = '', $headers = [])
     {
         if (!$username && $password === '') {
             return new WP_Error('hjm_missing_creds', 'API credentials are missing.');
@@ -27,7 +27,7 @@ class FormFields
         $args = [
             'timeout' => 20,
             'headers' => array_merge([
-                'Authorization' => 'Basic ' . base64_encode($username . ':' . $password),
+                'Authorization' => 'Basic ' . $username,
                 'Accept'        => 'application/json',
             ], $headers),
         ];
@@ -66,7 +66,7 @@ class FormFields
      * This function generates a form based on Hirez API response.
      */
 
-    protected static function render_dynamic_form($form_data)
+    public static function render_dynamic_form($form_data)
     {
         $post_id = $form_data['postId'];
         $field_groups = $form_data['fieldGroups'];
@@ -74,7 +74,7 @@ class FormFields
 
 
 
-        <form id="job-application-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <form id="job-application-form" method="post" enctype="multipart/form-data">
 
             <input type="hidden" name="action" value="submit_job_application">
             <input type="hidden" name="post_id" value="<?php echo esc_attr($post_id); ?>">
@@ -124,12 +124,14 @@ class FormFields
     /**
      * Render individual form field based on type
      */
+
     private static function render_form_field($field)
     {
         $field_id = $field['fieldId'];
         $label = $field['label'];
         $placeholder = isset($field['placeholder']) ? $field['placeholder'] : '';
-        $type = isset($field['type']) ? $field['type'] : 'text';
+        $type = $field['type'];
+        $group = $field['group'] ?? 'questionnaire'; // Default fallback
         $required = isset($field['required']) && $field['required'] ? true : false;
         $required_attr = $required ? 'required' : '';
         $required_mark = $required ? '<span class="required">*</span>' : '';
@@ -155,6 +157,7 @@ class FormFields
                         id="<?php echo esc_attr($field_id); ?>"
                         name="<?php echo esc_attr($field_id); ?>"
                         placeholder="<?php echo esc_attr($placeholder); ?>"
+                        data-group="<?php echo esc_attr($group); ?>"
                         <?php echo $required_attr; ?>>
                 <?php
                     break;
@@ -165,6 +168,7 @@ class FormFields
                         id="<?php echo esc_attr($field_id); ?>"
                         name="<?php echo esc_attr($field_id); ?>"
                         placeholder="<?php echo esc_attr($placeholder); ?>"
+                        data-group="<?php echo esc_attr($group); ?>"
                         rows="4"
                         <?php echo $required_attr; ?>></textarea>
                 <?php
@@ -176,6 +180,7 @@ class FormFields
                     <select
                         id="<?php echo esc_attr($field_id); ?>"
                         name="<?php echo esc_attr($field_id); ?>"
+                        data-group="<?php echo esc_attr($group); ?>"
                         <?php echo $required_attr; ?>>
                         <option value=""><?php echo esc_html($placeholder); ?></option>
                         <?php foreach ($options as $option): ?>
@@ -193,6 +198,7 @@ class FormFields
                         type="file"
                         id="<?php echo esc_attr($field_id); ?>"
                         name="<?php echo esc_attr($field_id); ?>"
+                        data-group="<?php echo esc_attr($group); ?>"
                         accept=".pdf,.doc,.docx"
                         <?php echo $required_attr; ?>>
                     <small>Accepted formats: PDF, DOC, DOCX</small>
@@ -201,13 +207,13 @@ class FormFields
 
                 case 'checkbox':
                     if (isset($field['html'])) {
-                        // For policy/consent fields
                     ?>
                         <label>
                             <input
                                 type="checkbox"
                                 id="<?php echo esc_attr($field_id); ?>"
                                 name="<?php echo esc_attr($field_id); ?>"
+                                data-group="<?php echo esc_attr($group); ?>"
                                 value="1"
                                 <?php echo $required_attr; ?>>
                             <?php echo wp_kses_post($field['html']); ?>
@@ -217,13 +223,13 @@ class FormFields
                     break;
 
                 default:
-                    // Handle any custom field types
                     ?>
                     <input
                         type="text"
                         id="<?php echo esc_attr($field_id); ?>"
                         name="<?php echo esc_attr($field_id); ?>"
                         placeholder="<?php echo esc_attr($placeholder); ?>"
+                        data-group="<?php echo esc_attr($group); ?>"
                         <?php echo $required_attr; ?>>
             <?php
                     break;

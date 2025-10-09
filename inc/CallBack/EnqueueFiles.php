@@ -57,5 +57,15 @@ class EnqueueFiles
             JOB_MANAGER_VERSION,
             true
         );
+
+
+        wp_localize_script(
+            'hirez-job-manager-public',
+            'hjm_admin_params',
+            [
+                'ajax_url' => admin_url('admin-ajax.php'),
+                'nonce'    => wp_create_nonce('hjm_admin_nonce')
+            ]
+        );
     }
 }

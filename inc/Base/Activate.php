@@ -16,6 +16,7 @@ class Activate
 {
     public static function activate()
     {
+        add_rewrite_endpoint('enquire', EP_PERMALINK)
         flush_rewrite_rules();
     }
 }

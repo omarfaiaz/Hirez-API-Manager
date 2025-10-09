@@ -20,13 +20,13 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
 }
 
-use Hirez\JobManager\Core\HJM;
 
-$is_development = false;
 
+define('JOB_MANANGER_DEVELOPMENT', true);
 define('JOB_MANAGER_URL', plugin_dir_url(__FILE__));
 define('JOB_MANAGER_PATH', trailingslashit(plugin_dir_path(__FILE__)));
-if ($is_development) {
+
+if (JOB_MANANGER_DEVELOPMENT) {
     define('JOB_MANAGER_VERSION', time());
 } else {
     $plugin_data = get_plugin_data(__FILE__);
@@ -34,4 +34,10 @@ if ($is_development) {
 }
 
 
-new HJM(__FILE__);
+if (class_exists('Hirez\JobManager\Core\HJM')) {
+    new Hirez\JobManager\Core\HJM(__FILE__);
+} else {
+    add_action('admin_notices', function () {
+        echo '<div class="notice notice-error"><p><strong>Hirez Job Manager:</strong> Plugin dependencies not found. Please run <code>composer install</code> or contact your administrator.</p></div>';
+    });
+}

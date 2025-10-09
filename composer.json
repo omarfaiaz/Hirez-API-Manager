@@ -22,7 +22,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Hirez\\JobManager\\": "src/"
+            "Hirez\\JobManager\\": "inc/"
         }
     },
     "scripts": {
